@@ -224,3 +224,4 @@ __marimo__/
 
 # MLflow local tracking files
 mlruns/
+mlflow_artifacts_stage4/

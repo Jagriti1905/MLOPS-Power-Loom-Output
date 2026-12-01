@@ -1,0 +1,32 @@
+{
+  "data_sha256": "f9db129e21ceb5be3f9a3082a924294c7e4487f35bb4f4fb1f6f659934cdb993",
+  "train_rows_after_cleaning": 1000,
+  "later_rows": 300,
+  "later_train_rows": 210,
+  "later_check_rows": 90,
+  "psi": {
+    "loom_age_yr": 9.175052603784664,
+    "thread_count": 0.05252777797402852,
+    "power_cuts_min": 0.015777314509253147,
+    "weaver_exp_yr": 0.02552688158334162,
+    "humidity_pct": 0.0573893103927644,
+    "shift_hours": 0.059957282734548444
+  },
+  "most_drifted_feature": "loom_age_yr",
+  "mae_by_group": {
+    "Shed 1": 12.129613182438463,
+    "Shed 2": 9.458361893588176,
+    "Shed 3": 9.411509278307552
+  },
+  "worst_served_group": "Shed 1",
+  "mae_v1_on_check": 11.64980246823098,
+  "mae_v2_on_check": 4.768107896369194,
+  "promotion_threshold_mae": 10.717818270772502,
+  "decision": "promote",
+  "v1_run_id": "e569b9defb3048d3b4adeeb35ff0be31",
+  "v2_run_id": "816c8d9716104a42be0e5e33c91d4404",
+  "experiment_name": "mp026-power-loom-stage4",
+  "champion_version": 4,
+  "holdout_rows": 250,
+  "holdout_model": "promoted v2"
+}

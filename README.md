@@ -554,19 +554,29 @@ These logs support the inspection of application startup, API requests, predicti
 
 ## Stage 4 – Model Monitoring and Retraining
 
-Stage 4 will extend the existing MLOps pipeline with model monitoring, drift detection, retraining, and final holdout predictions.
+Run `python src/monitor.py` after retrieving the DVC data files. The script cleans the training data, calculates 10-bin PSI for the numeric model features, evaluates v1 by shed, sorts `later.csv` by date, trains v2 on the training data plus the first 70% of later data, applies the 8% promotion rule against the last 30%, and scores the holdout with the resulting champion. It logs both model runs to MLflow and updates the champion alias only when v2 passes the rule.
 
-Planned activities:
+The reproducible run is recorded in `reports/stage4_monitoring.json`; the marking form is `reports/findings.yaml`. The final holdout file is `predictions/holdout_predictions.csv` with exactly `record_id,prediction`.
 
-- [ ] Data drift detection using Population Stability Index (PSI)
-- [ ] Model performance evaluation on the later dataset
-- [ ] MAE comparison across production sheds
-- [ ] Identification of the most drifted feature
-- [ ] Model retraining using updated production data
-- [ ] Comparison of existing and retrained models
-- [ ] Champion model promotion decision
-- [ ] Holdout dataset predictions
-- [ ] Completion of the monitoring section in findings.yaml
+| Result | Value |
+| ------ | -----: |
+| Most drifted feature (PSI) | `loom_age_yr` (9.175053) |
+| Worst-served group (v1 MAE on later) | `Shed 1` (12.129613 m) |
+| v1 MAE on the final 30% check | 11.649802 m |
+| v2 MAE on the final 30% check | 4.768108 m |
+| Decision | Promote v2; MAE reduction is above 8% |
+| Champion version | 4 |
+| Holdout predictions | 250 rows |
+
+- [x] Data drift detection using Population Stability Index (PSI)
+- [x] Model performance evaluation on the later dataset
+- [x] MAE comparison across production sheds
+- [x] Identification of the most drifted feature
+- [x] Model retraining using updated production data
+- [x] Comparison of existing and retrained models
+- [x] Champion model promotion decision
+- [x] Holdout dataset predictions
+- [x] Completion of the monitoring section in findings.yaml
 
 ## MLOps Pipeline Architecture
 
@@ -605,7 +615,7 @@ Kubernetes Deployment
      |
      v
 Model Monitoring and Retraining
-       (Stage 4 - Pending)
+       (Stage 4 - Complete)
 ```
 
 GitHub Actions provides automated testing across the development workflow.
@@ -641,10 +651,10 @@ GitHub Actions provides automated testing across the development workflow.
 | Stage 1 | Repository setup, DVC and data quality analysis | Completed                                            |
 | Stage 2 | Data cleaning, model training and MLflow        | Implemented – final portability verification pending |
 | Stage 3 | FastAPI, Docker, CI/CD and Kubernetes           | Implemented – final operational verification pending |
-| Stage 4 | Monitoring, drift detection and retraining      | Pending                                              |
+| Stage 4 | Monitoring, drift detection and retraining      | Completed                                            |
 
 ## Conclusion
 
 The project implements an end-to-end MLOps workflow for predicting power loom production output. The system integrates dataset version control, automated data preprocessing, machine learning experiments, model registration, API-based prediction, containerization, continuous integration, and Kubernetes deployment.
 
-The first three stages have been implemented, with final operational verification remaining. Stage 4 will extend the system with continuous model monitoring, drift detection, retraining, and holdout predictions to support long-term model reliability.
+Stages 1–4 have been implemented. Stage 4 adds measured drift and performance monitoring, a retrained champion when the promotion rule passes, and predictions for the final holdout period. Final operational checks for the deployed Kubernetes replicas and structured logs remain separate from the repository configuration.

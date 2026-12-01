@@ -1,68 +1,53 @@
-
-# MP026 findings
-
-group_id: "G136"
-problem_id: "MP026"
-
+group_id: G136
+problem_id: MP026
 data_issues:
   leaking_column:
     present: true
     column: metres_checked_at_folding
-
   unit_mixup:
     present: true
     column: power_cuts_min
-    group_value: 'Shed 1'
+    group_value: Shed 1
     factor: 60
-
   sentinel_value:
     present: false
     column: null
     value: null
     count: null
-
   duplicate_rows:
     present: true
     count: 39
-
   stuck_sensor:
     present: true
     column: shift_hours
     start_date: '2026-03-01'
     end_date: '2026-03-20'
-
   target_typos:
     present: false
     count: null
-
   spelling_variants:
     present: false
     column: null
     true_levels: null
-
 tracking:
-  experiment_name: "mp026-power-loom"
-  best_run_id: "9affe254590441a2b23656b6990be594"
-  registered_model_name: "PowerLoomOutput"
-  champion_version: 2
-
+  experiment_name: mp026-power-loom-stage4
+  best_run_id: e569b9defb3048d3b4adeeb35ff0be31
+  registered_model_name: PowerLoomOutput
+  champion_version: 4
 monitoring:
   psi:
-    loom_age_yr: null
-    thread_count: null
-    power_cuts_min: null
-    weaver_exp_yr: null
-    humidity_pct: null
-    shift_hours: null
-
-  most_drifted_feature: null
-
+    loom_age_yr: 9.175053
+    thread_count: 0.052528
+    power_cuts_min: 0.015777
+    weaver_exp_yr: 0.025527
+    humidity_pct: 0.057389
+    shift_hours: 0.059957
+  most_drifted_feature: loom_age_yr
   mae_by_group:
-    'Shed 1': null
-    'Shed 2': null
-    'Shed 3': null
-
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Shed 1: 12.129613
+    Shed 2: 9.458362
+    Shed 3: 9.411509
+  worst_served_group: Shed 1
+  mae_v1_on_check: 11.649802
+  mae_v2_on_check: 4.768108
+  decision: promote
